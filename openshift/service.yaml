@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: risk-api
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: risk-api
+    deployment: risk-api
+
+  ports:
+    - name: 8000-tcp
+      protocol: TCP
+      port: 8000
+      targetPort: 8000
+
+  sessionAffinity: None
