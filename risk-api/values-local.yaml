@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: risk-api
+  tag: "1.2.0"
+  pullPolicy: Never
+
+containerPort: 8000
+
+config:
+  riskThreshold: "80"
+
+secret:
+  existingSecret: risk-api-secret
+  key: API_KEY
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+
+route:
+  enabled: false
