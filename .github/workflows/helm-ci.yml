@@ -1,0 +1,60 @@
+
+name: Helm CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  helm-validation:
+    name: Helm Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: 'v4.3.2'
+
+      - name: Check Helm version
+        run: helm version
+
+      - name: Lint default Helm chart
+        run: helm lint ./risk-api
+
+      - name: Validate DEV environment
+        run: |
+          helm lint ./risk-api -f ./risk-api/values-dev.yaml
+          helm template risk-api ./risk-api \
+            -f ./risk-api/values-dev.yaml \
+            --namespace risk-api-dev
+
+      - name: Validate UAT environment
+        run: |
+          helm lint ./risk-api -f ./risk-api/values-uat.yaml
+          helm template risk-api ./risk-api \
+            -f ./risk-api/values-uat.yaml \
+            --namespace risk-api-uat
+
+      - name: Validate PROD environment
+        run: |
+          helm lint ./risk-api -f ./risk-api/values-prod.yaml
+          helm template risk-api ./risk-api \
+            -f ./risk-api/values-prod.yaml \
+            --namespace risk-api-prod
+
+      - name: Helm validation completed
+        run: echo "All Helm environments validated successfully."
