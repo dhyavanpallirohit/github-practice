@@ -1,0 +1,23 @@
+replicaCount: 3
+
+config:
+  riskThreshold: "90"
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+  limits:
+    cpu: 2000m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+secret:
+  existingSecret: risk-api-secret
+  key: API_KEY
