@@ -43,3 +43,6 @@ mlartifacts/
 dist/
 build/
 *.egg-info/
+
+# Locally generated Helm manifests
+/rendered/
